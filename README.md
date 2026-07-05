@@ -79,9 +79,24 @@ Everything the backend needs to replace is isolated:
    are static; wire submission to an API route / ESP.
 5. **Search & Account** — header icons are placeholders for search overlay / auth.
 
+## Performance & motion
+
+- **Images:** local campaign PNGs in `public/images` are optimized by `next/image`
+  (AVIF/WebP + resized to the rendered `sizes`). Example: the hero drops from a
+  **945KB PNG to ~61KB AVIF** on mobile widths, ~147KB at desktop. Blur
+  placeholders (`lib/media.ts`) fade images in from a matching tone.
+- **Fonts:** Archivo is loaded as a single **variable** font (covers 400–900)
+  with `display: swap`; IBM Plex Mono trimmed to the two weights actually used.
+- **Scroll motion (brief §10 — subtle, no gimmicks):**
+  - `components/ui/Reveal.tsx` — IntersectionObserver fade + rise on enter, with
+    staggered delays across grids. Honors `prefers-reduced-motion`.
+  - `components/ui/Parallax.tsx` — a shared, **single-listener** parallax
+    controller (one rAF loop drives every on-screen full-bleed hero;
+    transform-only, IO-gated so off-screen sections cost nothing). Also honors
+    `prefers-reduced-motion` (renders a static frame).
+
 ## Imagery note
 
-Placeholders are grayscale [picsum](https://picsum.photos) photos so the whole site
-reads as one quiet monochrome film. Per brief §11 Phase 4, replace with campaign
-photography (dawn roads, motion blur, fabric close-ups). Only `lib/images.ts`
-needs to change.
+Campaign imagery now lives in `public/images`, mapped from component seeds in
+`lib/images.ts`. To move to a CDN later, change only that helper and add the host
+to `next.config.ts` → `images.remotePatterns`.

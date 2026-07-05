@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { placeholder } from "@/lib/images";
+import { BLUR_STONE } from "@/lib/media";
 import {
   type Product,
   categoryName,
@@ -38,6 +39,8 @@ export function ProductCard({
           alt={product.name}
           fill
           sizes="(max-width:768px) 50vw, 25vw"
+          placeholder="blur"
+          blurDataURL={BLUR_STONE}
           className="img-quiet img-zoom object-cover"
         />
 

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import { placeholder } from "@/lib/images";
+import { BLUR_STONE } from "@/lib/media";
 
 /** 06 / Women built independently (brief §4). Women as core, not secondary. */
 export function WomenSection() {
@@ -15,13 +15,15 @@ export function WomenSection() {
             alt="Women's cycling, built independently."
             fill
             sizes="50vw"
+            placeholder="blur"
+            blurDataURL={BLUR_STONE}
             className="img-quiet img-zoom object-cover"
           />
         </div>
       </Link>
 
       <div className="order-1 flex items-center bg-paper px-6 py-16 lg:order-2 lg:px-16 lg:py-24">
-        <Reveal className="max-w-md">
+        <div className="max-w-md">
           <p className="label text-fog">Women</p>
           <h2 className="display mt-4 text-3xl sm:text-4xl">
             Built independently.
@@ -37,7 +39,7 @@ export function WomenSection() {
               Explore Women
             </Button>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

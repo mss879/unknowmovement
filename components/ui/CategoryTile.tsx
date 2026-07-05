@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { placeholder } from "@/lib/images";
+import { BLUR_INK } from "@/lib/media";
 
 /** Clickable category tile — image with a quiet label overlay. */
 export function CategoryTile({
@@ -22,6 +23,8 @@ export function CategoryTile({
           alt={name}
           fill
           sizes="(max-width:768px) 50vw, 25vw"
+          placeholder="blur"
+          blurDataURL={BLUR_INK}
           className="img-quiet img-zoom object-cover"
         />
         <div className="absolute inset-0 scrim-b" />

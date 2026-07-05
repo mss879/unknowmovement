@@ -1,6 +1,5 @@
 import { ProductCard } from "@/components/ui/ProductCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
 import { teaserProducts } from "@/lib/catalog";
 
 /**
@@ -17,10 +16,8 @@ export function ProductTeaser() {
         link={{ label: "Explore Drop", href: "/drops" }}
       />
       <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
-        {items.map((p, i) => (
-          <Reveal key={p.slug} delay={i * 70}>
-            <ProductCard product={p} variant="teaser" />
-          </Reveal>
+        {items.map((p) => (
+          <ProductCard key={p.slug} product={p} variant="teaser" />
         ))}
       </div>
     </section>

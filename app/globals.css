@@ -31,6 +31,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Lenis (components/motion/SmoothScroll) — native smooth scrolling must
+   yield to the JS scroller while it is driving. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);
@@ -137,13 +150,37 @@ body {
   animation: rise 0.9s var(--ease-quiet) both;
 }
 
+/* Scroll hint hairline in the hero — draws down, then releases */
+@keyframes hint-sweep {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.hint-line {
+  animation: hint-sweep 2.2s var(--ease-quiet) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .reveal,
   .img-quiet,
-  .img-zoom {
+  .img-zoom,
+  .hint-line {
     animation: none !important;
     transition: none !important;
   }

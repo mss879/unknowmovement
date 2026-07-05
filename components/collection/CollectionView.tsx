@@ -62,6 +62,7 @@ export function CollectionView({
               <ProductCard key={p.slug} product={p} variant="shop" />
             ))}
           </div>
+
         ) : (
           <p className="py-16 text-center text-sm text-fog">
             Nothing here yet — check back for the next drop.

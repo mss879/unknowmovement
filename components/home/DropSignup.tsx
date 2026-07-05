@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/ui/Reveal";
 import { ArrowIcon } from "@/components/ui/icons";
 
 /**
@@ -9,7 +8,7 @@ export function DropSignup() {
   return (
     <section id="join" className="bg-ink text-paper">
       <div className="mx-auto max-w-[1600px] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
-        <Reveal className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-2xl text-center">
           <p className="label text-paper/60">Drop 01 — First Light</p>
           <h2 className="display mt-4 text-white text-[clamp(2rem,5vw,3.5rem)]">
             Join the drop list
@@ -37,7 +36,7 @@ export function DropSignup() {
               <ArrowIcon />
             </button>
           </form>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

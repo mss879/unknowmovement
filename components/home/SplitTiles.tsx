@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { placeholder } from "@/lib/images";
+import { BLUR_INK } from "@/lib/media";
 import { ArrowIcon } from "@/components/ui/icons";
 
 type Tile = { label: string; line: string; cta: string; href: string; seed: string };
@@ -34,6 +35,8 @@ export function SplitTiles() {
               alt={t.label}
               fill
               sizes="50vw"
+              placeholder="blur"
+              blurDataURL={BLUR_INK}
               className="img-quiet img-zoom object-cover"
             />
             <div className="absolute inset-0 scrim-b" />

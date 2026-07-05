@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { CinematicImage } from "@/components/motion/CinematicImage";
 import { placeholder } from "@/lib/images";
+import { BLUR_INK, BLUR_STONE } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "The Unknown Hour",
@@ -43,13 +45,12 @@ export default function UnknownHourPage() {
     <div className="pb-24">
       {/* Hero */}
       <section className="relative grain h-[86svh] min-h-[560px] w-full overflow-hidden bg-ink">
-        <Image
+        <CinematicImage
           src={placeholder("um-unknown-hour-page-dawn", 1920, 1280)}
           alt="The hour before sunrise."
-          fill
           priority
-          sizes="100vw"
-          className="img-quiet object-cover"
+          strength={12}
+          blurDataURL={BLUR_INK}
         />
         <div className="absolute inset-0 scrim-full" />
         <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-end px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
@@ -80,14 +81,16 @@ export default function UnknownHourPage() {
       {/* Disciplines — cycling leads */}
       <section className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {disciplines.map((d) => (
-            <div key={d.name} className="group block">
+          {disciplines.map((d, i) => (
+            <Reveal key={d.name} delay={i * 80} className="group block">
               <div className="relative grain aspect-[3/4] overflow-hidden bg-stone">
                 <Image
                   src={placeholder(d.seed, 500, 640)}
                   alt={d.name}
                   fill
                   sizes="(max-width:768px) 50vw, 25vw"
+                  placeholder="blur"
+                  blurDataURL={BLUR_STONE}
                   className="img-quiet img-zoom object-cover"
                 />
                 <div className="absolute inset-0 scrim-b" />
@@ -101,7 +104,7 @@ export default function UnknownHourPage() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>

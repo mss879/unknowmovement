@@ -17,17 +17,8 @@ import {
 
 export function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Close menus on route change
   useEffect(() => {
@@ -43,21 +34,17 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  const transparent = isHome && !scrolled && !openMenu;
-  const tone = transparent ? "text-white" : "text-ink";
+  // The frosted paper bar is used everywhere, including over the hero
+  // film — its blur lets the fog read faintly behind the nav while the
+  // dark type stays legible on any frame.
+  const tone = "text-ink";
 
   return (
     <div
       className="sticky top-0 z-50"
       onMouseLeave={() => setOpenMenu(null)}
     >
-      <header
-        className={`relative transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          transparent
-            ? "bg-transparent"
-            : "bg-paper/90 backdrop-blur-md border-b border-line"
-        }`}
-      >
+      <header className="relative bg-paper/90 backdrop-blur-md border-b border-line">
         <div className="mx-auto grid h-16 max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6 lg:px-8">
           {/* Left — primary nav (desktop) + hamburger (mobile) */}
           <nav className={`hidden items-center gap-7 lg:flex ${tone}`}>

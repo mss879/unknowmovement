@@ -42,7 +42,7 @@ export function Logo({
     >
       <LogoMark className="h-6 w-6 shrink-0" />
       {showWordmark && (
-        <span className="display text-[0.98rem] leading-none tracking-[0.14em]">
+        <span className="font-josefin font-bold uppercase text-[0.98rem] leading-none tracking-[0.14em]">
           Unknown&nbsp;Movement
         </span>
       )}

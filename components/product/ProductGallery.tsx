@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { placeholder } from "@/lib/images";
+import { BLUR_STONE } from "@/lib/media";
 
 /** PDP gallery — large main image with a thumbnail strip (brief §6). */
 export function ProductGallery({
@@ -48,6 +49,8 @@ export function ProductGallery({
           fill
           priority
           sizes="(max-width:1024px) 100vw, 55vw"
+          placeholder="blur"
+          blurDataURL={BLUR_STONE}
           className="img-quiet object-cover"
         />
       </div>

@@ -1,6 +1,5 @@
 import { CategoryTile } from "@/components/ui/CategoryTile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
 
 /** 05 / Shop by category (brief §4, Phase 2): jerseys, bibs, base layers, accessories. */
 const tiles = [
@@ -20,10 +19,8 @@ export function ShopByCategory() {
           link={{ label: "Shop All", href: "/men" }}
         />
         <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {tiles.map((t, i) => (
-            <Reveal key={t.name} delay={i * 70}>
-              <CategoryTile name={t.name} href={t.href} seed={t.seed} />
-            </Reveal>
+          {tiles.map((t) => (
+            <CategoryTile key={t.name} name={t.name} href={t.href} seed={t.seed} />
           ))}
         </div>
       </div>

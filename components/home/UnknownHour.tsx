@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import { placeholder } from "@/lib/images";
+import { BLUR_INK } from "@/lib/media";
 
 /**
  * 07 / The Unknown Hour (brief §4). Introduce endurance beyond cycling
@@ -15,12 +15,14 @@ export function UnknownHour() {
         alt="The hour before sunrise."
         fill
         sizes="100vw"
+        placeholder="blur"
+        blurDataURL={BLUR_INK}
         className="img-quiet object-cover"
       />
       <div className="absolute inset-0 scrim-full" />
 
       <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-center px-4 sm:px-6 lg:px-8">
-        <Reveal className="max-w-lg">
+        <div className="max-w-lg">
           <p className="label text-white/70">The ritual</p>
           <h2 className="display mt-4 text-white text-[clamp(2.4rem,6vw,4.5rem)]">
             The Unknown Hour
@@ -37,7 +39,7 @@ export function UnknownHour() {
               Join
             </Button>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
