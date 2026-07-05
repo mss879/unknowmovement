@@ -108,23 +108,35 @@ export function Hero() {
       // the latest target and apply it as soon as the video can.
       let pending = -1;
       let lastSought = -1;
+      let lastSeekTime = 0;
+
       const flush = () => {
         if (pending < 0) return;
         const t = pending;
         pending = -1;
         lastSought = t;
+        lastSeekTime = performance.now();
         video.currentTime = t;
       };
+
       const seek = (time: number) => {
-        if (video.seeking || video.readyState < 2) {
+        const now = performance.now();
+        // Bypass lock if seek has been stalled or suspended for > 250ms
+        const isStalled = video.seeking && (now - lastSeekTime > 250);
+
+        if ((video.seeking && !isStalled) || video.readyState < 2) {
           pending = time;
           return;
         }
+        pending = -1;
+        lastSeekTime = now;
         lastSought = time;
         video.currentTime = time;
       };
+
       video.addEventListener("seeked", flush);
       video.addEventListener("loadeddata", flush);
+      video.addEventListener("canplay", flush);
 
       const playhead = { time: 0 };
       const counter = counterRef.current;
@@ -179,6 +191,7 @@ export function Hero() {
       return () => {
         video.removeEventListener("seeked", flush);
         video.removeEventListener("loadeddata", flush);
+        video.removeEventListener("canplay", flush);
         splitA.revert();
         splitB.revert();
       };

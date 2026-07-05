@@ -9,7 +9,6 @@ import { nav, type NavItem } from "@/lib/site";
 import { placeholder } from "@/lib/images";
 import {
   SearchIcon,
-  AccountIcon,
   CartIcon,
   MenuIcon,
   CloseIcon,
@@ -77,9 +76,6 @@ export function Header() {
             <button type="button" aria-label="Search" className="hidden transition-opacity hover:opacity-60 sm:block">
               <SearchIcon />
             </button>
-            <Link href="/journal" aria-label="Account" className="hidden transition-opacity hover:opacity-60 lg:block">
-              <AccountIcon />
-            </Link>
             <button type="button" aria-label="Cart" className="transition-opacity hover:opacity-60">
               <CartIcon />
             </button>
