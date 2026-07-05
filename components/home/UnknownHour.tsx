@@ -1,7 +1,4 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { placeholder } from "@/lib/images";
-import { BLUR_INK } from "@/lib/media";
 
 /**
  * 07 / The Unknown Hour (brief §4). Introduce endurance beyond cycling
@@ -10,14 +7,13 @@ import { BLUR_INK } from "@/lib/media";
 export function UnknownHour() {
   return (
     <section className="relative grain h-[80svh] min-h-[520px] w-full overflow-hidden bg-ink">
-      <Image
-        src={placeholder("um-unknown-hour-dawn-ritual", 1920, 1200)}
-        alt="The hour before sunrise."
-        fill
-        sizes="100vw"
-        placeholder="blur"
-        blurDataURL={BLUR_INK}
-        className="img-quiet object-cover"
+      <video
+        src="/The Quiet Side of Cycling  What It Means to Be a Rider - Unknown Movement (1080p, h264).mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 h-full w-full object-cover img-quiet"
       />
       <div className="absolute inset-0 scrim-full" />
 
@@ -44,3 +40,4 @@ export function UnknownHour() {
     </section>
   );
 }
+
