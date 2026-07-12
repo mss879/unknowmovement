@@ -20,11 +20,16 @@ export function Reveal({
 }) {
   const ref = useRef<HTMLElement | null>(null);
   const [shown, setShown] = useState(false);
+  // Once the entrance has played, drop the will-change hint — keeping
+  // dozens of settled blocks layer-promoted wastes GPU memory and adds
+  // compositing work on every scrolled frame.
+  const [settled, setSettled] = useState(false);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setShown(true);
+      setSettled(true);
       return;
     }
     const el = ref.current;
@@ -48,11 +53,16 @@ export function Reveal({
     <Tag
       ref={ref}
       className={className}
+      onTransitionEnd={(e: React.TransitionEvent) => {
+        if (e.target === ref.current && e.propertyName === "transform") {
+          setSettled(true);
+        }
+      }}
       style={{
         opacity: shown ? 1 : 0,
         transform: shown ? "translateY(0)" : "translateY(16px)",
         transition: `opacity 0.9s cubic-bezier(0.22,1,0.36,1) ${delay}ms, transform 0.9s cubic-bezier(0.22,1,0.36,1) ${delay}ms`,
-        willChange: "opacity, transform",
+        willChange: settled ? "auto" : "opacity, transform",
       }}
     >
       {children}

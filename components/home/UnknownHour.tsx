@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { AmbientVideo } from "@/components/motion/AmbientVideo";
 
 /**
  * 07 / The Unknown Hour (brief §4). Introduce endurance beyond cycling
@@ -7,12 +8,8 @@ import { Button } from "@/components/ui/Button";
 export function UnknownHour() {
   return (
     <section className="relative grain h-[80svh] min-h-[520px] w-full overflow-hidden bg-ink">
-      <video
+      <AmbientVideo
         src="/The Quiet Side of Cycling  What It Means to Be a Rider - Unknown Movement (1080p, h264).mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
         className="absolute inset-0 h-full w-full object-cover img-quiet"
       />
       <div className="absolute inset-0 scrim-full" />

@@ -140,8 +140,14 @@ export function Hero() {
 
       const playhead = { time: 0 };
       const counter = counterRef.current;
+      // The scrub ticks every animation frame, but the film only has 24
+      // frames per second of it — skip ticks that land on the same frame
+      // so idle-ish scroll costs no seeks and no DOM writes.
+      let lastFrame = -1;
       const applyFrame = () => {
         const frame = Math.min(Math.round(playhead.time * FPS), FRAMES - 1);
+        if (frame === lastFrame) return;
+        lastFrame = frame;
         const t = frame / FPS;
         if (t !== lastSought) seek(t);
         if (counter) {

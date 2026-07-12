@@ -16,7 +16,8 @@
   --color-line-inv: rgba(255, 255, 255, 0.18); /* hairlines on dark */
   --color-ember: #b8532e; /* single accent — dawn light. Use rarely. */
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-josefin-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-josefin: var(--font-josefin-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --tracking-label: 0.22em;
@@ -27,9 +28,9 @@
 /* ------------------------------------------------------------------ *
  * Base
  * ------------------------------------------------------------------ */
-html {
-  scroll-behavior: smooth;
-}
+/* No CSS scroll-behavior:smooth here — Lenis owns scroll smoothing.
+   Running both makes every programmatic scroll (ScrollTrigger refresh,
+   anchor jumps) animate twice from two competing sources = visible jank. */
 
 /* Lenis (components/motion/SmoothScroll) — native smooth scrolling must
    yield to the JS scroller while it is driving. */
@@ -79,10 +80,10 @@ body {
   font-weight: 500;
 }
 
-/* Big editorial display headline */
+/* Big editorial display headline — Josefin Sans tops out at 700 */
 .display {
   font-family: var(--font-sans);
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
   line-height: 0.94;
   letter-spacing: -0.01em;
@@ -174,9 +175,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .reveal,
   .img-quiet,
   .img-zoom,
