@@ -1,9 +1,24 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/brand/Logo";
-import { site, footerColumns } from "@/lib/site";
-import { ArrowIcon } from "@/components/ui/icons";
+import { site, buildFooterColumns } from "@/lib/site";
+import { SubscribeForm } from "@/components/marketing/SubscribeForm";
+import type { Category, StoreSettings } from "@/lib/types";
 
-export function Footer() {
+export function Footer({
+  settings,
+  categories,
+}: {
+  settings: StoreSettings;
+  categories: Category[];
+}) {
+  const columns = buildFooterColumns(categories);
+  const email = settings.contactEmail ?? site.email;
+  const instagram = settings.instagramUrl ?? site.instagram;
+
+  // Rendered at build time on a static page, so this is the year the page
+  // was generated. Pages revalidate well within a year, so it stays honest.
+  const year = new Date().getFullYear();
+
   return (
     <footer className="bg-ink text-paper">
       <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
@@ -21,35 +36,15 @@ export function Footer() {
               access to Drop 01 — First Light.
             </p>
 
-            <form className="mt-6 max-w-xs" aria-label="Join the drop list">
-              <label htmlFor="footer-email" className="label mb-2 block text-paper/50">
-                Join the drop list
-              </label>
-              <div className="flex items-center border-b border-line-inv focus-within:border-paper">
-                <input
-                  id="footer-email"
-                  type="email"
-                  required
-                  placeholder="Email address"
-                  className="w-full bg-transparent py-2 text-sm text-paper placeholder:text-paper/40 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="p-2 text-paper/70 transition-colors hover:text-paper"
-                >
-                  <ArrowIcon />
-                </button>
-              </div>
-            </form>
+            <SubscribeForm source="footer" className="mt-6 max-w-xs" />
           </div>
 
-          {footerColumns.map((col) => (
+          {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <p className="label mb-5 text-paper/40">{col.title}</p>
               <ul className="space-y-3">
                 {col.links.map((l) => (
-                  <li key={l.label}>
+                  <li key={`${col.title}-${l.label}`}>
                     <Link
                       href={l.href}
                       className="text-sm text-paper/70 transition-colors hover:text-paper"
@@ -68,7 +63,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href={site.instagram}
+                  href={instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-paper/70 transition-colors hover:text-paper"
@@ -78,13 +73,30 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={`mailto:${site.email}`}
+                  href={`mailto:${email}`}
                   className="text-sm text-paper/70 transition-colors hover:text-paper"
                 >
-                  {site.email}
+                  {email}
                 </a>
               </li>
+              {settings.contactPhone && (
+                <li>
+                  <a
+                    href={`tel:${settings.contactPhone.replace(/\s/g, "")}`}
+                    className="text-sm text-paper/70 transition-colors hover:text-paper"
+                  >
+                    {settings.contactPhone}
+                  </a>
+                </li>
+              )}
             </ul>
+
+            <p className="label mt-8 mb-3 text-paper/40">Payment</p>
+            <p className="text-xs leading-relaxed text-paper/50">
+              Cash on Delivery · Bank Transfer
+              <br />
+              Delivered across Sri Lanka.
+            </p>
           </div>
         </div>
 
@@ -94,7 +106,7 @@ export function Footer() {
           </p>
           <p className="label text-paper/40">{site.tagline}</p>
           <p className="text-xs text-paper/30">
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {year} {site.name}. All rights reserved.
           </p>
         </div>
       </div>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { placeholder } from "@/lib/images";
-import { journal } from "@/lib/catalog";
+import { journal } from "@/lib/journal";
 
 /** 08 / Journal preview (brief §4). Culture depth without clutter. */
 export function JournalPreview() {

@@ -1,13 +1,15 @@
 import { ProductCard } from "@/components/ui/ProductCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { teaserProducts } from "@/lib/catalog";
+import { teaserProducts } from "@/lib/db";
 
 /**
  * 04 / Product teaser row (brief §6). Max 4 products, NO prices.
  * Product name, drop tag, status, CTA only.
  */
-export function ProductTeaser() {
-  const items = teaserProducts();
+export async function ProductTeaser() {
+  const items = await teaserProducts(4);
+  if (items.length === 0) return null;
+
   return (
     <section className="mx-auto max-w-[1600px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
       <SectionHeading

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { placeholder } from "@/lib/images";
-import { journal } from "@/lib/catalog";
+import { journal } from "@/lib/journal";
 
 export const metadata: Metadata = {
   title: "Journal",

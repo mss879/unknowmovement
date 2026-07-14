@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ProductCard } from "@/components/ui/ProductCard";
-import { Button } from "@/components/ui/Button";
-import { ArrowIcon } from "@/components/ui/icons";
 import { CinematicImage } from "@/components/motion/CinematicImage";
 import { Reveal } from "@/components/ui/Reveal";
-import { placeholder } from "@/lib/images";
 import { BLUR_INK } from "@/lib/media";
-import { dropProducts, comingSoonProducts } from "@/lib/catalog";
+import { SubscribeForm } from "@/components/marketing/SubscribeForm";
+import { dropProducts, comingSoonProducts } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Drops",
@@ -33,16 +30,15 @@ const rules = [
   },
 ];
 
-export default function DropsPage() {
-  const drop = dropProducts();
-  const coming = comingSoonProducts();
+export default async function DropsPage() {
+  const [drop, coming] = await Promise.all([dropProducts(), comingSoonProducts()]);
 
   return (
     <div className="pb-24">
       {/* Story hero */}
       <section className="relative grain h-[82svh] min-h-[540px] w-full overflow-hidden bg-ink">
         <CinematicImage
-          src={placeholder("um-drops-hero-first-light-story", 1920, 1200)}
+          src="/images/hero_dawn_road.png"
           alt="Drop 01 — First Light"
           priority
           strength={12}
@@ -129,9 +125,7 @@ export default function DropsPage() {
           <h2 className="display text-white text-[clamp(1.8rem,4vw,3rem)]">
             Join the drop list
           </h2>
-          <Button href="/#join" variant="solid-paper" className="mt-2">
-            Join <ArrowIcon />
-          </Button>
+          <SubscribeForm source="drops" tone="dark" label="Early access to Drop 02" className="mt-2 w-full max-w-sm text-left" />
         </div>
       </section>
     </div>

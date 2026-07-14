@@ -1,8 +1,8 @@
-import { ArrowIcon } from "@/components/ui/icons";
+import { SubscribeForm } from "@/components/marketing/SubscribeForm";
 
 /**
  * 09 / Drop list signup (brief §4). Capture email for launch.
- * Frontend-only for now — the backend wires up submission next.
+ * Submits through lib/actions/subscribe.ts into the subscribers table.
  */
 export function DropSignup() {
   return (
@@ -18,24 +18,12 @@ export function DropSignup() {
             Light goes live.
           </p>
 
-          <form
-            className="mx-auto mt-9 flex max-w-md items-center border-b border-line-inv focus-within:border-paper"
-            aria-label="Join the drop list"
-          >
-            <input
-              type="email"
-              required
-              placeholder="Email address"
-              className="w-full bg-transparent py-3 text-center text-sm text-paper placeholder:text-paper/40 focus:outline-none sm:text-left"
-            />
-            <button
-              type="submit"
-              className="flex shrink-0 items-center gap-2 label px-2 py-3 text-paper/80 transition-colors hover:text-paper"
-            >
-              Join
-              <ArrowIcon />
-            </button>
-          </form>
+          <SubscribeForm
+            source="homepage"
+            tone="dark"
+            label="Join the drop list"
+            className="mx-auto mt-9 max-w-md text-left"
+          />
         </div>
       </div>
     </section>

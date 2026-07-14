@@ -135,6 +135,89 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
+ * Rich text — admin-authored product descriptions (components/product/
+ * RichText.tsx). The HTML is sanitised on write to a narrow allow-list,
+ * so only these tags can ever appear here.
+ * ------------------------------------------------------------------ */
+.um-rich {
+  color: var(--color-fog);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  max-width: 38rem;
+}
+.um-rich > * + * {
+  margin-top: 1em;
+}
+.um-rich strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.um-rich em {
+  font-style: italic;
+}
+.um-rich h2,
+.um-rich h3,
+.um-rich h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin-top: 1.8em;
+  line-height: 1.15;
+}
+.um-rich h2 {
+  font-size: 1.25rem;
+}
+.um-rich h3 {
+  font-size: 1.05rem;
+}
+.um-rich h4 {
+  font-size: 0.95rem;
+}
+.um-rich ul,
+.um-rich ol {
+  padding-left: 1.2em;
+}
+.um-rich ul {
+  list-style: disc;
+}
+.um-rich ol {
+  list-style: decimal;
+}
+.um-rich li + li {
+  margin-top: 0.35em;
+}
+.um-rich li::marker {
+  color: var(--color-ash);
+}
+.um-rich a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.um-rich blockquote {
+  border-left: 2px solid var(--color-line);
+  padding-left: 1.1em;
+  color: var(--color-ink);
+}
+.um-rich hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 2em 0;
+}
+
+/* Tiptap's placeholder (admin editor only) — rendered as a ::before on the
+   first empty paragraph rather than as a real node. */
+.um-rich p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--color-ash);
+}
+
+/* ------------------------------------------------------------------ *
  * Motion — subtle reveal on enter (respects reduced-motion)
  * ------------------------------------------------------------------ */
 @keyframes rise {

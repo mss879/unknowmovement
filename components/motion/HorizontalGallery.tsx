@@ -13,7 +13,7 @@ const frames: Frame[] = [
   { seed: "um-hero-first-light-dawn-road", label: "First Light", tag: "The Road" },
   { seed: "um-split-men-rider", label: "Men", tag: "Cycling" },
   { seed: "um-women-independent-rider", label: "Women", tag: "Independent" },
-  { seed: "um-flj-2", label: "The Craft", tag: "Detail" },
+  { seed: "um-craft-detail", label: "The Craft", tag: "Detail" },
   { seed: "um-hour-run", label: "The Unknown Hour", tag: "Ritual" },
 ];
 

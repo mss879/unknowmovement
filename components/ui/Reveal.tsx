@@ -25,11 +25,16 @@ export function Reveal({
   // compositing work on every scrolled frame.
   const [settled, setSettled] = useState(false);
 
+  // matchMedia is a browser-only API, so the reduced-motion check cannot
+  // happen during render — reading it in an effect and settling state is the
+  // intended shape here, not a cascading render.
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
+      /* eslint-disable react-hooks/set-state-in-effect */
       setShown(true);
       setSettled(true);
+      /* eslint-enable react-hooks/set-state-in-effect */
       return;
     }
     const el = ref.current;
